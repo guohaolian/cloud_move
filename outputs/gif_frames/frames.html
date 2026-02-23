@@ -1,0 +1,37 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>GIF Frames</title>
+<style>
+  body { font-family: sans-serif; margin: 12px; }
+  img { max-width: 96vw; max-height: 90vh; border: 1px solid #ccc; }
+  .bar { margin: 8px 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  code { font-size: 0.95em; }
+</style>
+<div class="bar">
+  <button id="prev">Prev</button>
+  <button id="next">Next</button>
+  <input id="slider" type="range" min="0" max="0" value="0" step="1" style="width: min(480px, 70vw)">
+  <span id="idx"></span>
+</div>
+<img id="img" />
+<script>
+const frames = ["0000.png", "0001.png", "0002.png", "0003.png", "0004.png", "0005.png", "0006.png", "0007.png", "0008.png", "0009.png", "0010.png", "0011.png"];
+let i = 0;
+const img = document.getElementById('img');
+const idx = document.getElementById('idx');
+const slider = document.getElementById('slider');
+slider.max = Math.max(0, frames.length - 1);
+function show() {
+  img.src = frames[i];
+  slider.value = i;
+  idx.innerHTML = (i + 1) + ' / ' + frames.length + ' : <code>' + frames[i] + '</code>';
+}
+document.getElementById('prev').onclick = () => { i = (i - 1 + frames.length) % frames.length; show(); };
+document.getElementById('next').onclick = () => { i = (i + 1) % frames.length; show(); };
+slider.oninput = () => { i = parseInt(slider.value, 10); show(); };
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') document.getElementById('prev').click();
+  if (e.key === 'ArrowRight') document.getElementById('next').click();
+});
+show();
+</script>
